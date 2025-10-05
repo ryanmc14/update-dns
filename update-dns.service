@@ -1,0 +1,13 @@
+[unit]
+Description=update cloudflare dns with new public ip
+After=network.target
+Wants=update-dns.timer
+
+[Service]
+ExecStart=/home/rmcle/update-dns-arm
+Type=oneshot
+WorkingDirectory=/home/rmcle
+user=rmcle
+
+[Install]
+WantedBy=multi-user.target
